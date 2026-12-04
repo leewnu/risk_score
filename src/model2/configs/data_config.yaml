@@ -1,0 +1,41 @@
+raw_dir: data/raw
+processed_dir: data/processed
+datasets_dir: data/datasets
+metadata_dir: metadata
+
+time_column: time_delta_seconds
+patient_id_from_filename: true
+
+# Canonical feature order. CSV columns are matched case-insensitively.
+features:
+  - spo2
+  - pulse_rate
+  - respiratory_rate
+  - sbp
+  - dbp
+  - temperature
+
+# Measurements are mapped onto this grid.
+sampling_rate_hz: 1
+max_forward_fill_seconds:
+  spo2: 10
+  pulse_rate: 10
+  respiratory_rate: 3600
+  sbp: 3600
+  dbp: 3600
+  temperature: 7200
+
+# Window and label definitions (seconds).
+window_seconds: 3600
+stride_seconds: 300
+prediction_horizon_seconds: 21600
+minimum_followup_after_window_seconds: 21600
+
+# Split is patient-level.
+train_fraction: 0.70
+validation_fraction: 0.15
+test_fraction: 0.15
+random_seed: 42
+
+# Optional: cap time-since-observation feature before log1p.
+max_time_since_seconds: 86400

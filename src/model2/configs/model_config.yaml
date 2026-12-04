@@ -1,0 +1,12 @@
+input_size: 18   # 6 normalized values + 6 masks + 6 log time-since-observation features
+hidden_size: 64
+num_layers: 2
+dropout: 0.2
+bidirectional: false
+
+batch_size: 32
+learning_rate: 0.001
+weight_decay: 0.00001
+epochs: 30
+early_stopping_patience: 5
+num_workers: 0

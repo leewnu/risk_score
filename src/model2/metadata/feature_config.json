@@ -1,0 +1,16 @@
+{
+  "feature_order": [
+    "spo2",
+    "pulse_rate",
+    "respiratory_rate",
+    "sbp",
+    "dbp",
+    "temperature"
+  ],
+  "derived_features": [
+    "observed_mask_per_feature",
+    "log1p_seconds_since_last_observation_per_feature"
+  ],
+  "input_size": 18,
+  "time_column": "time_delta_seconds"
+}
